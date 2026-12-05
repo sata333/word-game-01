@@ -1,0 +1,163 @@
+/* Keyway's look: dark vault, warm brass, parchment type. All local, no fonts fetched. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #171208;
+  color: #f3e9d2;
+  font-family: "Avenir Next", "Segoe UI", "Noto Sans", sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 1060px; margin: 0 auto; padding: 18px 24px 32px; }
+.hidden { display: none !important; }
+
+#topbar {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 2px solid #c9a227; padding-bottom: 10px; margin-bottom: 18px;
+  flex-wrap: wrap; gap: 8px;
+}
+.brand { font-size: 30px; font-weight: 800; letter-spacing: 6px; color: #e8c55a; }
+.brand-sub { font-size: 13px; letter-spacing: 2px; color: #b8a67c; font-weight: 400; }
+.stats { display: flex; gap: 18px; font-size: 14px; font-weight: 700; letter-spacing: 1px; color: #e8c55a; }
+
+h1 { font-size: 44px; line-height: 1.08; margin: 6px 0 10px; color: #f3e9d2; }
+h2 { font-size: 28px; margin: 4px 0 4px; letter-spacing: 1px; }
+.tagline { font-size: 17px; color: #d8c9a3; max-width: 760px; line-height: 1.45; }
+.lock-sub { color: #b8a67c; font-size: 15px; margin: 0 0 10px; }
+
+/* Five-lock progress strip: the whole run's escalation at a glance. */
+#lock-strip { display: flex; gap: 8px; flex-wrap: wrap; margin: 2px 0 12px; }
+.lock-chip {
+  font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #b8a67c;
+  border: 1px solid #6b5a33; border-radius: 20px; padding: 4px 10px;
+}
+.lock-chip.done { color: #58d68d; border-color: #58d68d; }
+.lock-chip.current { color: #241b0e; background: #e8c55a; border-color: #e8c55a; }
+.lock-bonuses { color: #e8c55a; font-size: 14px; font-weight: 700; margin: 0 0 4px; }
+.wear-note { color: #b8a67c; font-size: 14px; margin: 10px 0 0; min-height: 20px; }
+
+/* How-to diagram: three miniature chambers, one per height class. */
+.howto-diagram {
+  display: flex; gap: 26px; margin: 22px 0 8px;
+  background: #241b0e; border: 1px solid #6b5a33; border-radius: 12px; padding: 18px 22px;
+}
+.mini-chamber { flex: 1; text-align: center; }
+.mini-pin { width: 12px; height: 20px; margin: 0 auto 4px; background: #58d68d; border-radius: 3px 3px 0 0; }
+.mini-tooth { position: relative; height: 96px; margin: 0 auto; width: 64px; }
+.mini-tooth span {
+  position: absolute; left: 0; right: 0; bottom: 22px;
+  font-size: 44px; font-weight: 700; color: #241b0e; line-height: 1;
+}
+.mini-tooth::before {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  width: 40px; background: linear-gradient(#e8c55a, #a67c1a); border-radius: 5px 5px 0 0;
+}
+.mini-tooth.tall::before { top: 4px; height: 66px; }
+.mini-tooth.flat::before { top: 34px; height: 36px; }
+.mini-tooth.low::before { top: 34px; height: 56px; }
+.mini-need { font-size: 13px; color: #d8c9a3; line-height: 1.5; margin-top: 8px; }
+
+.rules { font-size: 16px; line-height: 1.55; padding-left: 24px; max-width: 820px; }
+.rules li { margin-bottom: 8px; }
+.rules strong { color: #e8c55a; }
+.controls { font-size: 14px; color: #b8a67c; max-width: 820px; line-height: 1.5; }
+
+.big-btn, .btn {
+  font-family: inherit; cursor: pointer; border: none; border-radius: 8px;
+  background: linear-gradient(#e8c55a, #c9a227); color: #241b0e;
+  font-weight: 800; letter-spacing: 1px;
+}
+.big-btn { font-size: 20px; padding: 14px 30px; margin-top: 14px; }
+.big-btn:hover, .btn:hover { filter: brightness(1.1); }
+.btn { font-size: 14px; padding: 10px 14px; }
+.btn.armed { background: linear-gradient(#e74c3c, #c0392b); color: #fff; }
+.controls-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+
+/* The lock: a brass plate with guide rails and one chamber per letter. */
+#lock-frame {
+  position: relative; background: #241b0e; border: 1px solid #6b5a33;
+  border-radius: 12px; padding: 14px 18px 10px; margin-top: 8px;
+}
+.rail { position: absolute; left: 18px; right: 18px; height: 0; border-top: 1px dashed #6b5a33; z-index: 0; }
+.rail-top { top: 46px; }
+.rail-mid { top: 82px; }
+.rail-base { top: 130px; border-top: 1px solid #8a6d2f; }
+#lock-chambers { position: relative; display: flex; gap: 10px; justify-content: center; z-index: 1; }
+.chamber { width: 88px; text-align: center; cursor: pointer; }
+.linkbar {
+  position: absolute; top: 8px; height: 6px; z-index: 2;
+  background: #b87333; border-radius: 3px;
+}
+.pin {
+  width: 14px; height: 20px; margin: 0 auto 4px;
+  background: #6b5a33; border-radius: 3px 3px 0 0; transition: background 0.15s;
+}
+.pin.match { background: #58d68d; box-shadow: 0 0 10px #58d68d; }
+.pin.jam { background: #e74c3c; box-shadow: 0 0 10px #e74c3c; }
+.tooth { position: relative; height: 132px; }
+.tooth .bar {
+  position: absolute; left: 50%; transform: translateX(-50%); width: 40px;
+  background: linear-gradient(#e8c55a, #a67c1a); border-radius: 5px 5px 0 0;
+}
+.tooth.tall .bar { top: 8px; height: 84px; }
+.tooth.flat .bar { top: 44px; height: 48px; }
+.tooth.low .bar { top: 44px; height: 72px; }
+.tooth.empty .bar { background: #2c230f; border: 1px dashed #8a6d2f; }
+.tooth .letter {
+  position: absolute; left: 0; right: 0; bottom: 40px;
+  font-size: 46px; font-weight: 700; color: #241b0e; line-height: 1; z-index: 1;
+}
+.tooth.empty .letter { color: #d8c9a3; font-size: 30px; bottom: 50px; }
+.chamber.filed .tooth .bar { background: transparent; border: 2px dashed #b87333; }
+.chamber.filed .tooth .letter { color: #e8c55a; }
+.chamber.stamped .need { color: #e8c55a; }
+.chamber.linked .pin { background: #b87333; }
+.need { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #b8a67c; margin-top: 6px; min-height: 30px; }
+
+.message { font-size: 17px; padding: 12px 16px; border-radius: 8px; margin: 14px 0 0; min-height: 48px; }
+.message.info { background: #241b0e; color: #d8c9a3; }
+.message.good { background: #1d3a24; color: #a9e8bd; }
+.message.warn { background: #3a2f10; color: #f0d48a; }
+.message.bad { background: #3d1a12; color: #f5a9a0; }
+
+/* Brass letter tray: three tiers, one per height class. */
+#tray { margin-top: 16px; background: #241b0e; border: 1px solid #6b5a33; border-radius: 12px; padding: 14px 16px; }
+.tray-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.tray-row:last-child { margin-bottom: 0; }
+.tray-label { width: 56px; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #e8c55a; }
+.tray-key {
+  font-family: inherit; width: 40px; height: 40px; font-size: 20px; font-weight: 700;
+  background: linear-gradient(#e8c55a, #c9a227); color: #241b0e;
+  border: none; border-radius: 6px; cursor: pointer;
+}
+.tray-key:hover { filter: brightness(1.12); }
+.tray-key.worn {
+  background: #3a2f1a; color: #6b5a33; text-decoration: line-through; cursor: not-allowed;
+}
+.tray-low .tray-key { transform: translateY(4px); }
+.tray-tall .tray-key { transform: translateY(-4px); }
+
+/* Cracked card and vault. */
+.cracked-word-label { color: #b8a67c; margin: 18px 0 4px; }
+.cracked-word {
+  font-size: 52px; font-weight: 800; letter-spacing: 10px; color: #e8c55a; margin: 0 0 18px;
+}
+.score-table { max-width: 520px; margin: 8px 0 18px; }
+.score-row {
+  display: flex; justify-content: space-between; padding: 8px 4px;
+  border-bottom: 1px solid #3a2f1a; font-size: 16px;
+}
+.score-row.total { font-weight: 800; color: #e8c55a; border-bottom: none; font-size: 18px; }
+#vault-keys { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0; }
+.vault-key { background: #241b0e; border: 1px solid #6b5a33; border-radius: 10px; padding: 12px 16px; }
+.vault-key-label { font-size: 12px; letter-spacing: 2px; color: #b8a67c; margin-bottom: 8px; }
+.vault-teeth { display: flex; gap: 3px; }
+.vault-tooth {
+  display: inline-block; width: 30px; text-align: center; font-size: 26px; font-weight: 700;
+  color: #241b0e; background: linear-gradient(#e8c55a, #a67c1a); border-radius: 4px 4px 0 0;
+  padding-top: 2px;
+}
+.vault-tooth.tall { height: 52px; line-height: 46px; }
+.vault-tooth.flat { height: 34px; line-height: 30px; margin-top: 18px; }
+.vault-tooth.low { height: 46px; line-height: 30px; margin-top: 6px; }
+.vault-total { font-size: 20px; font-weight: 800; color: #e8c55a; letter-spacing: 1px; margin: 10px 0 18px; }
+footer { margin-top: 26px; font-size: 13px; color: #8a7a55; border-top: 1px solid #3a2f1a; padding-top: 12px; }

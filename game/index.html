@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyway — pick brass locks with words</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">KEYWAY <span class="brand-sub">a locksmith's word game</span></div>
+    <div class="stats">
+      <span id="stat-lock">—</span>
+      <span id="stat-score">SCORE 0</span>
+      <span id="stat-files">FILES 2</span>
+      <span id="stat-time">0:00</span>
+    </div>
+  </header>
+
+  <!-- How to play: the first thing a player sees, and the cover screenshot. -->
+  <section id="screen-howto" class="screen">
+    <h1>Pick the lock.<br>Forge the word.</h1>
+    <p class="tagline">Every brass lock wants a word whose letters fit its chambers — tall,
+    flat or low. Type a real English word, slide it in as a key, and listen for the click.</p>
+
+    <div class="howto-diagram">
+      <div class="mini-chamber">
+        <div class="mini-pin"></div>
+        <div class="mini-tooth tall"><span>b</span></div>
+        <div class="mini-need">TALL ▲<br>b d f h k l t</div>
+      </div>
+      <div class="mini-chamber">
+        <div class="mini-pin"></div>
+        <div class="mini-tooth flat"><span>a</span></div>
+        <div class="mini-need">FLAT ▬<br>a c e i m n o r s u v w x z</div>
+      </div>
+      <div class="mini-chamber">
+        <div class="mini-pin"></div>
+        <div class="mini-tooth low"><span>g</span></div>
+        <div class="mini-need">LOW ▼<br>g j p q y</div>
+      </div>
+    </div>
+
+    <ol class="rules">
+      <li><strong>Read the lock.</strong> Each chamber shows the letter height it wants: TALL letters rise high, FLAT letters sit level, LOW letters drop below the line.</li>
+      <li><strong>Forge a word.</strong> Type a real English word of the lock's length. Matching chambers snap green; a wrong height jams red.</li>
+      <li><strong>Mind the wear.</strong> The cracked word's consonants go dull for the next lock only. Vowels never wear out.</li>
+      <li><strong>Watch for security pins.</strong> Later locks stamp a chamber with a fixed letter, or link two chambers that must match.</li>
+      <li><strong>Two files per run.</strong> Press F (or the FILE button) and click a chamber to hollow it out — any letter fits, but the clean-pick bonus is lost.</li>
+      <li><strong>Open all five locks</strong> to crack the vault. Faster cracks and clean picks score more.</li>
+    </ol>
+
+    <p class="controls"><strong>Controls:</strong> type letters or click the brass tray ·
+    Enter inserts the key · Backspace erases · F files a chamber · H asks the locksmith (costs the clean-pick bonus)</p>
+    <button id="btn-start" class="big-btn" type="button">START PICKING →</button>
+  </section>
+
+  <!-- Play: the lock, the key, the tray. -->
+  <section id="screen-play" class="screen hidden">
+    <div id="lock-strip" aria-label="Five locks, and the twist each one carries"></div>
+    <h2 id="lock-title">LOCK 1 — 5 chambers</h2>
+    <p id="lock-sub" class="lock-sub"></p>
+    <p id="lock-bonuses" class="lock-bonuses"></p>
+    <div id="lock-frame">
+      <div class="rail rail-top"></div>
+      <div class="rail rail-mid"></div>
+      <div class="rail rail-base"></div>
+      <div id="lock-chambers"></div>
+    </div>
+    <p id="message" class="message info" role="status">Forge a word that fits the lock.</p>
+    <div class="controls-row">
+      <button id="btn-insert" class="btn" type="button">INSERT KEY ⏎</button>
+      <button id="btn-clear" class="btn" type="button">CLEAR</button>
+      <button id="btn-file" class="btn" type="button">FILE A CHAMBER (2 left)</button>
+      <button id="btn-hint" class="btn" type="button" title="Costs the clean-pick bonus for this lock">HINT (H)</button>
+      <button id="btn-howto" class="btn" type="button">HOW TO PLAY</button>
+    </div>
+    <div id="tray" aria-label="Brass letter tray, grouped by letter height"></div>
+    <p id="wear-note" class="wear-note"></p>
+  </section>
+
+  <!-- One lock cracked: score card, then onward. -->
+  <section id="screen-cracked" class="screen hidden">
+    <h2 id="cracked-title">LOCK 1 OPEN</h2>
+    <p class="cracked-word-label">The key that opened it:</p>
+    <p id="cracked-word" class="cracked-word"></p>
+    <div id="cracked-lines" class="score-table"></div>
+    <button id="cracked-next" class="big-btn" type="button">NEXT LOCK →</button>
+  </section>
+
+  <!-- The vault: all five forged keys and the final score. -->
+  <section id="screen-vault" class="screen hidden">
+    <h2>THE VAULT IS OPEN</h2>
+    <p class="tagline">Five locks, five forged keys. The locksmith bows to you.</p>
+    <div id="vault-keys"></div>
+    <div class="vault-total">FINAL SCORE <span id="vault-score">0</span> · TIME <span id="vault-time">0:00</span></div>
+    <div id="vault-table" class="score-table"></div>
+    <button id="btn-again" class="big-btn" type="button">PICK AGAIN ↻</button>
+  </section>
+
+  <footer>Keyway — an original word game. No network, no account, just brass and words.</footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
